@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* フォントは next/font が <html> に載せる CSS 変数を参照する（font-inter / font-jp などのユーティリティになる） */
+@theme inline {
+  --font-inter: var(--f-inter), var(--f-jp), system-ui, sans-serif;
+  --font-syne: var(--f-syne), var(--f-jp), sans-serif;
+  --font-serif: var(--f-serif), var(--f-jp), serif;
+  --font-pixel: var(--f-pixel), var(--f-jp), monospace;
+  --font-jp: var(--f-jp), sans-serif;
+  --font-grotesk: var(--f-grotesk), var(--f-jp), sans-serif;
+  --font-mono: var(--f-mono), var(--f-jp), monospace;
+  --font-mincho: var(--f-mincho), serif;
+  --font-dot: var(--f-dot), monospace;
+  --font-dela: var(--f-dela), var(--f-jp), sans-serif;
+  --font-maru: var(--f-maru), var(--f-jp), sans-serif;
+  --font-rounded: var(--f-rounded), var(--f-jp), sans-serif;
+  --font-oldmincho: var(--f-oldmincho), var(--f-mincho), serif;
+  --font-archivo: var(--f-archivo), var(--f-jp), sans-serif;
+  --font-times: "Times New Roman", Times, var(--f-mincho), serif;
+}
+
+/* 複数ページで使うアニメーション（animate-* ユーティリティになる） */
+@theme {
+  --animate-line: line 2s ease-in-out infinite;
+  --animate-drift: drift 9s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 11s ease-in-out infinite alternate-reverse;
+
+  @keyframes line {
+    0% { transform: scaleX(0); }
+    50% { transform: scaleX(1); transform-origin: left; }
+    51% { transform-origin: right; }
+    100% { transform: scaleX(0); transform-origin: right; }
+  }
+  @keyframes drift {
+    from { translate: 0 0; }
+    to { translate: 25% 15%; }
+  }
+}
+
+/* pulse: ラインナップのホバーグリッチ */
+@theme {
+  --animate-glitch-1: glitch1 0.35s steps(2) infinite;
+  --animate-glitch-2: glitch2 0.35s steps(2) infinite;
+
+  @keyframes glitch1 {
+    0% { transform: translate(-4px, 2px); clip-path: inset(0 0 60% 0); }
+    50% { transform: translate(4px, -2px); clip-path: inset(40% 0 0 0); }
+    100% { transform: translate(-2px, 0); clip-path: inset(20% 0 30% 0); }
+  }
+  @keyframes glitch2 {
+    0% { transform: translate(4px, -2px); clip-path: inset(50% 0 0 0); }
+    50% { transform: translate(-4px, 2px); clip-path: inset(0 0 50% 0); }
+    100% { transform: translate(2px, 1px); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* 文字分割アニメーションの見出しは、JS が分割し終えるまで隠しておく（分割前の文字が一瞬見えるのを防ぐ） */
+  [data-intro] {
+    visibility: hidden;
+  }
+}
+
+/* neon: 点滅 */
+@theme {
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-blink-slow: blink 1.2s steps(1) infinite;
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+/* cellia: 心電図の波形を左へ流す（波形を2周ぶん描き、半分ずらしてループさせる） */
+@theme {
+  --animate-ecg: ecg 3.75s linear infinite;
+
+  @keyframes ecg {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* atlas / hanagoyomi: 横に流れ続ける帯（中身を2回並べ、半分ずらしてループさせる） */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
