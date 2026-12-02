@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasDpr } from "@/lib/device";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -194,7 +195,7 @@ export default function Label({ lineup }: { lineup: Sake[] }) {
       <div className="grid items-center gap-10 border border-[#e9e2cf]/12 bg-[#0e1420]/80 p-[clamp(20px,4vw,48px)] backdrop-blur-[10px] lg:grid-cols-[1fr_minmax(0,460px)]" data-panel>
         <div className="relative aspect-[4/5] w-full cursor-grab touch-none active:cursor-grabbing">
           {ready && canvas && (
-            <Canvas camera={{ position: [0, 0.1, 7.4], fov: 38 }} dpr={[1, 2]} gl={{ antialias: true }}>
+            <Canvas camera={{ position: [0, 0.1, 7.4], fov: 38 }} dpr={canvasDpr(2)} gl={{ antialias: true }}>
               <ambientLight intensity={0.4} />
               <directionalLight position={[3, 4, 5]} intensity={1.6} />
               <Environment resolution={128}>

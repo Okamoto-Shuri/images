@@ -5,8 +5,12 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { lenisRef, scrollState } from "@/lib/scroll";
+import { isTouch } from "@/lib/device";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// スマホはアドレスバーの出入りで resize が頻発する。そのたびにピンや高さを計算し直すと画面が跳ねるので無視する
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -25,6 +29,23 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       ScrollTrigger.update();
     });
 
+    // タッチ端末: スクロールを JS 側に寄せ、ピン留め（position: fixed の切り替え）がスクロールとずれてちらつくのを防ぐ
+    let normalizer: ReturnType<typeof ScrollTrigger.normalizeScroll> | undefined;
+    if (isTouch()) {
+      normalizer = ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
+      // lenis.stop() 中（演出でスクロールを止めているとき）は、JS 側のスクロールも止める
+      const stop = lenis.stop.bind(lenis);
+      const start = lenis.start.bind(lenis);
+      lenis.stop = () => {
+        stop();
+        normalizer?.disable();
+      };
+      lenis.start = () => {
+        start();
+        normalizer?.enable();
+      };
+    }
+
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -35,6 +56,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     return () => {
       window.clearTimeout(t);
       gsap.ticker.remove(tick);
+      normalizer?.kill();
       lenis.destroy();
       lenisRef.current = null;
     };

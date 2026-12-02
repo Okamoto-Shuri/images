@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasDpr } from "@/lib/device";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
@@ -185,7 +186,7 @@ function Arm({ playing }: { playing: boolean }) {
 export default function Vinyl({ rec, playing, rpm }: { rec: Rec; playing: boolean; rpm: number }) {
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={canvasDpr(2)}
       camera={{ position: [0.3, 4.1, 3.9], fov: 36 }}
       gl={{ alpha: true, antialias: true }}
       onCreated={({ camera }) => camera.lookAt(0.2, 0, 0)}

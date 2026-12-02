@@ -66,6 +66,17 @@
   [data-intro] {
     visibility: hidden;
   }
+  /* スマホ: 動く Canvas の上の backdrop-filter は毎フレーム再ぼかしされ、点滅・カクつきの原因になる。タッチ端末では無効にする */
+  @media (pointer: coarse) {
+    *, ::before, ::after {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+  /* スクロールの端でのバウンスやプルダウン更新が、固定要素や Canvas とずれて見えないようにする */
+  html, body {
+    overscroll-behavior-y: none;
+  }
 }
 
 /* neon: 点滅 */

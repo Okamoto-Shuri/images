@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasDpr } from "@/lib/device";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -120,7 +121,7 @@ function View() {
 
 export default function Window() {
   return (
-    <Canvas dpr={[1, 2]} gl={{ antialias: false }}>
+    <Canvas dpr={canvasDpr(2)} gl={{ antialias: false }}>
       <View />
     </Canvas>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { canvasDpr } from "@/lib/device";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
@@ -446,9 +447,9 @@ function World({ mode, selected, exploded, altitude, onSelect }: Props) {
 
 export default function Scene(props: Props) {
   return (
-    <div className="fixed inset-0 z-0">
+    <div className="fixed left-0 top-0 z-0 h-[100lvh] w-full">
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={canvasDpr(1.75)}
         camera={{ position: [4.2, 2.2, 6.4], fov: 40, near: 0.05, far: 200 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
